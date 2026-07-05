@@ -1,0 +1,8 @@
+fastapi
+uvicorn
+transformers
+torch
+nltk
+streamlit
+pandas
+matplotlib
