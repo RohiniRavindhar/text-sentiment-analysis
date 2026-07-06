@@ -14,11 +14,11 @@ It includes:
 
 1. Clone the repository
 
-```git clone https://github.com/YOUR_USERNAME/text-sentiment-analysis.git
+```git clone https://github.com/RohiniRavindhar/text-sentiment-analysis
 cd text-sentiment-analysis```
 
 
-2. Install dependencies
+2.Install dependencies
 
 ```pip install -r requirements.txt```
 
@@ -32,6 +32,7 @@ Open 'http://127.0.0.1:8000/docs' to test endpoints.
 4. Run the Dashboard
 
 ```streamlit run dashboard.py```
+
 
 ## 🛠 Requirements
 - Python 3.8+
@@ -78,15 +79,15 @@ Output:
 }
 
 ## 📊 Features
+
 - Preprocessing pipeline with NLTK
 - Three‑class sentiment classification (Positive, Negative, Neutral)
 - REST API with FastAPI
 - SQLite database logging
 - Interactive Streamlit dashboard
 
----
+## 📸 Screenshots
 
-##  Screenshots (Optional)
 
 ## 📜 License
 This project is licensed under the [MIT License](LICENSE).
