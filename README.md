@@ -15,8 +15,8 @@ It includes:
 1. Clone the repository
 
 
-```git clone https://github.com/RohiniRavindhar/text-sentiment-analysis
-cd text-sentiment-analysis```
+```git clone https://github.com/RohiniRavindhar/text-sentiment-analysis```
+```cd text-sentiment-analysis```
 
 
 2.Install dependencies
@@ -86,8 +86,6 @@ Output:
 - REST API with FastAPI
 - SQLite database logging
 - Interactive Streamlit dashboard
-
-## 📸 Screenshots
 
 
 ## 📜 License
