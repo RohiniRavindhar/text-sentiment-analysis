@@ -1,37 +1,37 @@
 # 1. TEXT PREPROCESSING
 import sqlite3
-import re                          # For cleaning text (remove symbols, punctuation)
-import nltk                        # NLP toolkit for tokenization, stopwords, etc.
-from nltk.corpus import stopwords  # Common words like "the", "is", "and"
-from nltk.tokenize import word_tokenize  # Splits sentences into words
+import re                          # Regular expressions for text cleaning
+import nltk                        # NLP toolkit for tokenization
+from nltk.corpus import stopwords  # stopwords list
+from nltk.tokenize import word_tokenize  # tokenizer
 
-# Download necessary NLTK data files (only once)
+# Download required NLTK resources
 nltk.download('punkt_tab')
 nltk.download('stopwords')
 
 
 def preprocess_text(text):
-    # Lowercase
+    # convert to lower case
     text = text.lower()
-    # Remove special characters
+    # Remove non-alphabetical characters
     text = re.sub(r'[^a-zA-Z\s]', '', text)
     # Tokenize
     tokens = word_tokenize(text)
-    # Remove stopwords
+    # optioally remove stopwords
     #tokens = [word for word in tokens if word not in stopwords.words('english')]
     return " ".join(tokens)
 
-# Take user input
+# user input and preprocessing
 raw_text = input("Enter the statement: ")
 clean_text = preprocess_text(raw_text)
 print("Preprocessed Text:", clean_text)
 
 
-# 2. SENTIMENT MODEL (BERT)
+#sentiment model (DistilBERT)
 from transformers import pipeline   # Easy way to run models
 import torch                        # Deep learning backend
 
-# Explicitly specify the model to avoid warnings
+#Load sentiment analysis model
 sentiment_pipeline = pipeline(
     "sentiment-analysis",
     model="distilbert-base-uncased-finetuned-sst-2-english"
@@ -48,11 +48,11 @@ def get_sentiment_three_class(text: str):
     result = sentiment_pipeline(text)[0]
     label, score = result['label'], result['score']
 
-    # Rule 1: If confidence is low (<0.65), call it Neutral
+    # Rule 1:low confidence -> Neutral
     if score < 0.65:
         return "NEUTRAL", score
 
-    # Rule 2: If text contains balancing words, mark Neutral
+    # Rule 2:Neural Keywords
     neutral_keywords = ["okay", "fine", "average", "acceptable", "nothing special", "not too bad", "not too good"]
     if any(word in text.lower() for word in neutral_keywords):
         return "NEUTRAL", score
@@ -65,7 +65,7 @@ def get_sentiment_three_class(text: str):
 label, score = get_sentiment_three_class(clean_text)
 print(f"Sentiment: {label}, Confidence: {score:.2f}")
 
-# 3. REAL-TIME API
+# 3. Real tiem API
 from fastapi import FastAPI
 from pydantic import BaseModel
 import uvicorn
@@ -73,11 +73,11 @@ import uvicorn
 
 app = FastAPI()
 
-# Connect to SQLite (creates file if not exists)
+# SQlite connection
 conn = sqlite3.connect("sentiments.db", check_same_thread=False)
 cursor = conn.cursor()
 
-# Create table if not exists
+# Create predictions  table if not exists
 cursor.execute("""
 CREATE TABLE IF NOT EXISTS predictions (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -97,7 +97,7 @@ class Feedback(BaseModel):
 def predict(feedback: Feedback):
     clean_text = preprocess_text(feedback.text)
     label, score = get_sentiment_three_class(clean_text)
-
+#insert predictions into database
     cursor.execute("""
     INSERT INTO predictions (original_text, preprocessed_text, sentiment, confidence)
     VALUES (?, ?, ?, ?)
